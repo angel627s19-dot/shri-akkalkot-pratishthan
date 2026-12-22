@@ -51,8 +51,19 @@ export function safeJsonParse<T>(raw: string | null | undefined, fallback: T): T
 }
 
 export async function getSiteSettingsSafe() {
-  const setting = await prisma.websiteSetting.findUnique({ where: { id: "default" } });
-  const seo = await prisma.sEOSetting.findUnique({ where: { id: "default" } });
+  let setting: Awaited<ReturnType<typeof prisma.websiteSetting.findUnique>> = null;
+  let seo: Awaited<ReturnType<typeof prisma.sEOSetting.findUnique>> = null;
+
+  if (process.env.DATABASE_URL) {
+    try {
+      [setting, seo] = await Promise.all([
+        prisma.websiteSetting.findUnique({ where: { id: "default" } }),
+        prisma.sEOSetting.findUnique({ where: { id: "default" } }),
+      ]);
+    } catch {
+      // Allow static prerender / build to fall back cleanly when DB is not yet initialized
+    }
+  }
 
   const darshanTimings = safeJsonParse<DarshanTimingItem[]>(setting?.darshanTimingsJson, []);
   const aartiSchedule = safeJsonParse<AartiScheduleItem[]>(setting?.aartiScheduleJson, []);
@@ -123,10 +134,27 @@ export async function getSiteSettingsSafe() {
 }
 
 export async function getPublicNavigationMenus() {
-  const rows = await prisma.menu.findMany({
-    where: { isVisible: true },
-    orderBy: [{ sortOrder: "asc" }],
-  });
+  if (!process.env.DATABASE_URL) {
+    return { headerMenu: [] as PublicMenuNode[], footerQuick: [], footerUseful: [] };
+  }
+
+  let rows: Awaited<ReturnType<typeof prisma.menu.findMany>> = [];
+  let customPages: Awaited<ReturnType<typeof prisma.page.findMany>> = [];
+
+  try {
+    [rows, customPages] = await Promise.all([
+      prisma.menu.findMany({
+        where: { isVisible: true },
+        orderBy: [{ sortOrder: "asc" }],
+      }),
+      prisma.page.findMany({
+        where: { status: "PUBLISHED", showInMenu: true, deletedAt: null },
+        orderBy: { menuOrder: "asc" },
+      }),
+    ]);
+  } catch {
+    return { headerMenu: [] as PublicMenuNode[], footerQuick: [], footerUseful: [] };
+  }
 
   const headerParents = rows.filter((m) => m.location === "HEADER" && !m.parentId);
   const headerMenu: PublicMenuNode[] = headerParents.map((parent) => ({
@@ -146,10 +174,6 @@ export async function getPublicNavigationMenus() {
 
   // Also include published CMS pages flagged showInMenu that aren't already in HEADER
   const existingHrefs = new Set(headerMenu.map((m) => m.href));
-  const customPages = await prisma.page.findMany({
-    where: { status: "PUBLISHED", showInMenu: true, deletedAt: null },
-    orderBy: { menuOrder: "asc" },
-  });
 
   for (const p of customPages) {
     const href = p.slug === "about-us" ? "/about" : `/pages/${p.slug}`;

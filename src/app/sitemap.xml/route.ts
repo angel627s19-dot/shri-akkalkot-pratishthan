@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
-  const seo = await prisma.sEOSetting.findUnique({ where: { id: "default" } });
-  if (seo && !seo.enableSitemap) {
-    return new NextResponse("Sitemap disabled", { status: 404 });
+  if (process.env.DATABASE_URL) {
+    try {
+      const seo = await prisma.sEOSetting.findUnique({ where: { id: "default" } });
+      if (seo && !seo.enableSitemap) {
+        return new NextResponse("Sitemap disabled", { status: 404 });
+      }
+    } catch {
+      // ignore if DB not initialized
+    }
   }
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -21,10 +29,19 @@ export async function GET() {
     "/contact",
   ];
 
-  const [pages, events] = await Promise.all([
-    prisma.page.findMany({ where: { status: "PUBLISHED", deletedAt: null }, select: { slug: true, updatedAt: true } }),
-    prisma.event.findMany({ where: { isPublished: true, deletedAt: null }, select: { slug: true, updatedAt: true } }),
-  ]);
+  let pages: Array<{ slug: string; updatedAt: Date }> = [];
+  let events: Array<{ slug: string; updatedAt: Date }> = [];
+  if (process.env.DATABASE_URL) {
+    try {
+      [pages, events] = await Promise.all([
+        prisma.page.findMany({ where: { status: "PUBLISHED", deletedAt: null }, select: { slug: true, updatedAt: true } }),
+        prisma.event.findMany({ where: { isPublished: true, deletedAt: null }, select: { slug: true, updatedAt: true } }),
+      ]);
+    } catch {
+      pages = [];
+      events = [];
+    }
+  }
 
   const urls = [
     ...staticRoutes.map((route) => ({ loc: `${baseUrl}${route}`, lastmod: new Date().toISOString() })),
