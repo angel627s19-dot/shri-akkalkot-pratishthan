@@ -91,56 +91,72 @@ export default async function HomePage() {
     <PublicLayoutShell>
       {/* 1. Large Devotional Hero Banner */}
       <section className="relative overflow-hidden bg-[#320604]">
-        <div className="relative min-h-[430px] sm:min-h-[490px] flex items-center">
+        {/* Mobile Devotional Image Header (keeps Swami Samarth Maharaj uncropped above text) */}
+        <div className="relative h-52 sm:h-64 md:hidden overflow-hidden">
           <img
             src="/images/hero-swami-temple.jpg"
             alt="Shri Swami Samarth Maharaj at Sangli Math"
-            className="absolute inset-0 w-full h-full object-cover object-[center_22%]"
+            className="w-full h-full object-cover object-[76%_18%] brightness-110 saturate-115"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
+                "linear-gradient(180deg, rgba(42,4,3,0.12) 0%, rgba(50,6,4,0.35) 55%, rgba(50,6,4,1) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="relative md:min-h-[460px] lg:min-h-[500px] flex items-center">
+          <img
+            src="/images/hero-swami-temple.jpg"
+            alt="Shri Swami Samarth Maharaj at Sangli Math"
+            className="hidden md:block absolute inset-0 w-full h-full object-cover object-[72%_22%] brightness-110 saturate-115"
+          />
+          <div
+            className="hidden md:block absolute inset-0"
+            style={{
+              background:
                 "linear-gradient(90deg, rgba(42,4,3,0.92) 0%, rgba(72,10,6,0.78) 45%, rgba(88,18,8,0.28) 74%, rgba(55,8,4,0.16) 100%)",
             }}
           />
-          <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 py-14 pb-20">
+          <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 pt-2 pb-16 md:py-14 md:pb-20">
             <div className="max-w-2xl">
-              <p className="font-marathi text-base sm:text-lg font-semibold text-[#FFD97D]">
+              <p className="font-marathi text-sm sm:text-lg font-semibold text-[#FFD97D]">
                 || श्री स्वामी समर्थ ||
               </p>
-              <h1 className="font-devotional text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#FFF8EB] leading-[1.12] mt-2 drop-shadow-md">
+              <h1 className="font-devotional text-[28px] sm:text-5xl lg:text-[54px] font-bold text-[#FFF8EB] leading-[1.15] mt-1.5 sm:mt-2 drop-shadow-md">
                 {settings.orgName}
               </h1>
-              <p className="font-devotional text-lg sm:text-2xl text-[#FFE199] font-semibold mt-1.5">
+              <p className="font-devotional text-base sm:text-2xl text-[#FFE199] font-semibold mt-1 sm:mt-1.5">
                 Swami Samarth Math, Sangli
               </p>
-              <p className="font-marathi text-base sm:text-lg text-[#FCE4B3] mt-2">
+              <p className="font-marathi text-sm sm:text-lg text-[#FCE4B3] mt-1.5 sm:mt-2">
                 || सेवा • भक्ती • संस्कार ||
               </p>
               <HeroLotusDivider />
-              <p className="font-marathi text-sm sm:text-base text-[#FFF4DF]/95 leading-relaxed max-w-xl">
+              <p className="font-marathi text-xs sm:text-base text-[#FFF4DF]/95 leading-relaxed max-w-xl">
                 “भिऊ नकोस, मी तुझ्या पाठीशी आहे...” — Experience divine grace, daily Paduka Darshan,
                 Vedic Aarti, Annadan Mahaprasad, and selfless Sevabhav in the heart of Sangli.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
                 <Link
                   href="/darshan-aarti"
-                  className="btn-gold px-6 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2"
+                  className="btn-gold px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <Clock className="w-4 h-4" />
+                  <Clock className="w-4 h-4 shrink-0" />
                   <span>Darshan & Aarti Timings</span>
                 </Link>
                 <Link
                   href="/donate"
-                  className="btn-maroon px-6 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                  className="btn-maroon px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2"
                 >
-                  <LotusGlyph className="w-4 h-3.5" variant="gold" />
+                  <LotusGlyph className="w-4 h-3.5 shrink-0" variant="gold" />
                   <span>Offer Donation</span>
                 </Link>
                 <Link
                   href="/sevabhav"
-                  className="px-5 py-2.5 rounded-full bg-[#FFF4DF]/15 hover:bg-[#FFF4DF]/25 border border-[#FFD77A]/60 text-[#FFF8EB] text-sm font-medium transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#FFF4DF]/15 hover:bg-[#FFF4DF]/25 border border-[#FFD77A]/60 text-[#FFF8EB] text-xs sm:text-sm font-medium transition-colors text-center"
                 >
                   Become a Volunteer
                 </Link>
@@ -251,29 +267,29 @@ export default async function HomePage() {
             marathiSubtitle="श्री स्वामी समर्थांच्या दर्शनासाठी निश्चित वेळा"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-6">
             {settings.darshanTimings.map((slot, idx) => (
               <div
                 key={slot.id}
-                className="rounded-xl bg-[#FFFDF7] border border-[#E5C17B] p-5 flex items-center justify-between gap-4 shadow-sm"
+                className="rounded-xl bg-[#FFFDF7] border border-[#E5C17B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-sm"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#FBE8C8] border border-[#DDA845] flex items-center justify-center shrink-0">
+                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FBE8C8] border border-[#DDA845] flex items-center justify-center shrink-0">
                     {idx === 0 ? (
-                      <Sun className="w-6 h-6 text-[#D97706]" />
+                      <Sun className="w-5 h-5 sm:w-6 sm:h-6 text-[#D97706]" />
                     ) : (
-                      <Moon className="w-6 h-6 text-[#8B0000]" />
+                      <Moon className="w-5 h-5 sm:w-6 sm:h-6 text-[#8B0000]" />
                     )}
                   </div>
-                  <div>
-                    <h3 className="font-devotional font-bold text-lg text-[#650000]">
+                  <div className="min-w-0">
+                    <h3 className="font-devotional font-bold text-base sm:text-lg text-[#650000]">
                       {slot.title}
                     </h3>
                     <p className="font-marathi text-xs text-[#8C4D27]">{slot.marathiTitle}</p>
                     <p className="text-xs text-[#6E4736] mt-0.5">{slot.notes}</p>
                   </div>
                 </div>
-                <span className="font-bold text-sm sm:text-base text-[#650000] bg-[#FBEBD0] px-3.5 py-2 rounded-lg border border-[#E2BA6F] shrink-0">
+                <span className="font-bold text-xs sm:text-base text-[#650000] bg-[#FBEBD0] px-3 sm:px-3.5 py-2 rounded-lg border border-[#E2BA6F] text-center sm:shrink-0 w-full sm:w-auto">
                   {slot.timeRange}
                 </span>
               </div>

@@ -22,37 +22,53 @@ export function PublicHero({
 }: PublicHeroProps) {
   return (
     <section className="relative overflow-hidden">
-      <div className="relative min-h-[290px] sm:min-h-[340px] lg:min-h-[390px] flex items-center bg-[#320604]">
+      {/* Mobile Devotional Image Header (keeps Swami Samarth Maharaj visible above text) */}
+      <div className="relative h-44 sm:h-52 md:hidden overflow-hidden bg-[#320604]">
         <img
           src={bannerImage}
           alt="Shri Swami Samarth Maharaj, Sangli Math"
-          className="absolute inset-0 w-full h-full object-cover object-[center_28%] brightness-110 saturate-115"
+          className="w-full h-full object-cover object-[76%_18%] brightness-110 saturate-115"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(42,4,3,0.10) 0%, rgba(50,6,4,0.35) 55%, rgba(50,6,4,1) 100%)",
+          }}
+        />
+      </div>
+
+      <div className="relative md:min-h-[340px] lg:min-h-[390px] flex items-center bg-[#320604]">
+        <img
+          src={bannerImage}
+          alt="Shri Swami Samarth Maharaj, Sangli Math"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover object-[72%_25%] brightness-110 saturate-115"
         />
         {/* Warm devotional gradient overlay keeping hanging brass lamps & Swami Samarth radiant */}
         <div
-          className="absolute inset-0"
+          className="hidden md:block absolute inset-0"
           style={{
             background:
               "linear-gradient(90deg, rgba(44,6,3,0.78) 0%, rgba(62,10,5,0.46) 36%, rgba(65,12,6,0.08) 64%, rgba(45,6,3,0.05) 100%)",
           }}
         />
 
-        <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 py-12 pb-16">
+        <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 pt-2 pb-14 md:py-12 md:pb-16">
           <div className="max-w-xl">
-            <p className="font-marathi text-sm sm:text-base font-medium text-[#FFD97D] tracking-wide mb-1.5">
+            <p className="font-marathi text-sm sm:text-base font-medium text-[#FFD97D] tracking-wide mb-1">
               || श्री स्वामी समर्थ ||
             </p>
-            <h1 className="font-devotional text-3xl sm:text-5xl font-bold text-[#FFF8EB] drop-shadow-md leading-tight">
+            <h1 className="font-devotional text-[28px] sm:text-5xl font-bold text-[#FFF8EB] drop-shadow-md leading-tight">
               {title}
             </h1>
-            <p className="font-marathi text-base sm:text-xl text-[#FCE4B3] font-medium mt-2">
+            <p className="font-marathi text-sm sm:text-xl text-[#FCE4B3] font-medium mt-1.5 sm:mt-2">
               || {marathiSubtitle} ||
             </p>
             <HeroLotusDivider />
-            <p className="font-marathi text-sm sm:text-base text-[#FFE7B3]/95 italic leading-relaxed max-w-md">
+            <p className="font-marathi text-xs sm:text-base text-[#FFE7B3]/95 italic leading-relaxed max-w-md">
               “{marathiQuote}”
             </p>
-            {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
+            {actions && <div className="mt-4 sm:mt-5 flex flex-wrap gap-2.5 sm:gap-3">{actions}</div>}
           </div>
         </div>
 
