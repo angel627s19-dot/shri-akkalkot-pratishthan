@@ -121,11 +121,11 @@ export default async function HomePage() {
             }}
           />
           <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 pt-2 pb-16 md:py-14 md:pb-20">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl md:max-w-[54%] lg:max-w-2xl">
               <p className="font-marathi text-sm sm:text-lg font-semibold text-[#FFD97D]">
                 || श्री स्वामी समर्थ ||
               </p>
-              <h1 className="font-devotional text-[28px] sm:text-5xl lg:text-[54px] font-bold text-[#FFF8EB] leading-[1.15] mt-1.5 sm:mt-2 drop-shadow-md">
+              <h1 className="font-devotional text-[28px] sm:text-4xl lg:text-[54px] font-bold text-[#FFF8EB] leading-[1.15] mt-1.5 sm:mt-2 drop-shadow-md">
                 {settings.orgName}
               </h1>
               <p className="font-devotional text-base sm:text-2xl text-[#FFE199] font-semibold mt-1 sm:mt-1.5">
@@ -271,9 +271,9 @@ export default async function HomePage() {
             {settings.darshanTimings.map((slot, idx) => (
               <div
                 key={slot.id}
-                className="rounded-xl bg-[#FFFDF7] border border-[#E5C17B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-sm"
+                className="rounded-xl bg-[#FFFDF7] border border-[#E5C17B] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-4 shadow-sm"
               >
-                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                <div className="flex items-start lg:items-center gap-3.5 min-w-0">
                   <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FBE8C8] border border-[#DDA845] flex items-center justify-center shrink-0">
                     {idx === 0 ? (
                       <Sun className="w-5 h-5 sm:w-6 sm:h-6 text-[#D97706]" />
@@ -289,7 +289,7 @@ export default async function HomePage() {
                     <p className="text-xs text-[#6E4736] mt-0.5">{slot.notes}</p>
                   </div>
                 </div>
-                <span className="font-bold text-xs sm:text-base text-[#650000] bg-[#FBEBD0] px-3 sm:px-3.5 py-2 rounded-lg border border-[#E2BA6F] text-center sm:shrink-0 w-full sm:w-auto">
+                <span className="font-bold text-xs sm:text-sm lg:text-base text-[#650000] bg-[#FBEBD0] px-3 sm:px-3.5 py-2 rounded-lg border border-[#E2BA6F] text-center lg:shrink-0 w-full lg:w-auto">
                   {slot.timeRange}
                 </span>
               </div>

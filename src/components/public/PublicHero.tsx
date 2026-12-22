@@ -54,11 +54,11 @@ export function PublicHero({
         />
 
         <div className="relative z-10 max-w-[1320px] w-full mx-auto px-4 sm:px-8 pt-2 pb-14 md:py-12 md:pb-16">
-          <div className="max-w-xl">
+          <div className="max-w-xl md:max-w-[54%] lg:max-w-xl">
             <p className="font-marathi text-sm sm:text-base font-medium text-[#FFD97D] tracking-wide mb-1">
               || श्री स्वामी समर्थ ||
             </p>
-            <h1 className="font-devotional text-[28px] sm:text-5xl font-bold text-[#FFF8EB] drop-shadow-md leading-tight">
+            <h1 className="font-devotional text-[28px] sm:text-4xl lg:text-5xl font-bold text-[#FFF8EB] drop-shadow-md leading-tight">
               {title}
             </h1>
             <p className="font-marathi text-sm sm:text-xl text-[#FCE4B3] font-medium mt-1.5 sm:mt-2">
