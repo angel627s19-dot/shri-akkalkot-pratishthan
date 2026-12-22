@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --sap-primary: #8b0000;
+  --sap-primary-bright: #b71c1c;
+  --sap-primary-dark: #5c0000;
+  --sap-secondary: #f4b400;
+  --sap-gold-border: #dfb668;
+  --sap-ivory: #fff4df;
+  --sap-cream: #fbe8c8;
+  --sap-card-bg: #fff8eb;
+  --sap-text: #3b1a12;
+  --sap-text-muted: #6e4736;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--sap-ivory);
+    color: var(--sap-text);
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-devotional {
+    font-family: "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
+  }
+
+  .font-marathi {
+    font-family: "Noto Serif Devanagari", "Poppins", sans-serif;
+  }
+}
+
+.devotional-body-bg {
+  background-color: #fdf2dc;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(244, 180, 0, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 65%, rgba(139, 0, 0, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #fff6e6 0%, #fcecd0 100%);
+}
+
+.devotional-card {
+  background: linear-gradient(180deg, #fffaf0 0%, #fbead0 100%);
+  border: 1px solid #e4c27f;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(101, 28, 12, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.devotional-card-soft {
+  background: linear-gradient(180deg, #fffdf8 0%, #fdf1db 100%);
+  border: 1px solid #e8ca8c;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(101, 28, 12, 0.06);
+}
+
+.devotional-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.devotional-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(139, 0, 0, 0.13);
+  border-color: #d49b38;
+}
+
+.btn-maroon {
+  background: linear-gradient(135deg, var(--sap-primary-bright) 0%, var(--sap-primary) 55%, var(--sap-primary-dark) 100%);
+  color: #fff8eb;
+  border: 1px solid rgba(244, 180, 0, 0.45);
+  box-shadow: 0 4px 12px rgba(101, 0, 0, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-maroon:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(101, 0, 0, 0.36);
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffd15c 0%, var(--sap-secondary) 55%, #d68b00 100%);
+  color: #530000;
+  border: 1px solid #c78200;
+  box-shadow: 0 4px 12px rgba(214, 139, 0, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-cream {
+  background: linear-gradient(180deg, #fffdf9 0%, #f8e5c4 100%);
+  color: #650000;
+  border: 1px solid #dfba74;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-cream:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff8eb 0%, #f3d7a3 100%);
+  border-color: #c9973b;
+}
+
+.admin-header-strip {
+  background: linear-gradient(90deg, #7d0808 0%, #5e0000 100%);
+  color: #fff8eb;
+}
+
+.admin-sidebar-bg {
+  background: linear-gradient(180deg, #820909 0%, #650000 55%, #460000 100%);
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

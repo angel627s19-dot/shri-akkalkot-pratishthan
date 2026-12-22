@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 56" fill="none">
+  <defs>
+    <linearGradient id="lotusG" x1="10" y1="8" x2="70" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#F4B400"/>
+      <stop offset="100%" stop-color="#C27803"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 6C45 16 48 27 40 42C32 27 35 16 40 6Z" fill="url(#lotusG)"/>
+  <path d="M24 14C32 20 36 30 37 42C26 36 22 25 24 14Z" fill="url(#lotusG)" opacity="0.9"/>
+  <path d="M56 14C48 20 44 30 43 42C54 36 58 25 56 14Z" fill="url(#lotusG)" opacity="0.9"/>
+  <path d="M10 26C21 27 29 33 34 43C22 42 13 36 10 26Z" fill="url(#lotusG)" opacity="0.8"/>
+  <path d="M70 26C59 27 51 33 46 43C58 42 67 36 70 26Z" fill="url(#lotusG)" opacity="0.8"/>
+  <path d="M18 46C28 49 52 49 62 46C52 44 28 44 18 46Z" fill="url(#lotusG)"/>
+</svg>
